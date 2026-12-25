@@ -10,6 +10,7 @@ export function SiteHeader({ onStart }: { onStart: () => void }) {
     <nav className={open ? 'navigation is-open' : 'navigation'} aria-label="Main navigation">
       <a href="#about" onClick={() => setOpen(false)}>{t.header.studio}</a>
       <a href="#expertise" onClick={() => setOpen(false)}>{t.header.expertise}</a>
+      <a href="#packages" onClick={() => setOpen(false)}>{lang === 'en' ? 'Packages' : 'Nos offres'}</a>
       <a href="#work" onClick={() => setOpen(false)}>{t.header.work}</a>
     </nav>
     <button className="lang-toggle" onClick={() => setLang(lang === 'en' ? 'fr' : 'en')} aria-label={lang === 'en' ? 'Passer en français' : 'Switch to English'}>{lang === 'en' ? 'FR' : 'EN'}</button>

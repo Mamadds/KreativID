@@ -5,7 +5,8 @@ export function Hero({ onStart }: { onStart: () => void }) {
   const { t } = useI18n();
   return <section className="hero" aria-labelledby="hero-title">
     <div className="hero-topline"><span><i className="status-dot" /> {t.hero.topline1}</span><span>{t.hero.topline2}</span></div>
-    <div className="hero-headline"><h1 id="hero-title">{t.hero.title1}<br /><span>{t.hero.title2}</span> {t.hero.title3}<span className="period">.</span></h1><div className="orbit-mark" aria-hidden="true"><Sparkles strokeWidth={1.15} /><span>{t.hero.orbit}</span></div></div>
+    <div className="hero-headline"><h1 id="hero-title">{t.hero.title1}<br /><span>{t.hero.title2}</span> {t.hero.title3}<span className="period">.</span></h1><div className="orbit-mark" aria-hidden="true"><b>iD<span>↗</span></b><span>{t.hero.orbit}</span></div></div>
+    <div className="signature-strip" aria-label={t.header.expertise}>{t.expertise.services.map(service => <a href="#expertise" key={service.number}><span>{service.number} /</span>{service.category}<ArrowUpRight size={13} /></a>)}</div>
     <div className="hero-bottom"><p>{t.hero.desc}</p><button className="button button-blue" onClick={onStart}>{t.hero.cta} <ArrowUpRight size={19} /></button><a className="explore-link" href="#work">{t.hero.explore1}<br /><strong>{t.hero.explore2}</strong><span><ArrowDown size={19} /></span></a></div>
     <div className="hero-playground" aria-label="A creative mix of mobile product design and brand identity">
       <div className="playground-caption"><span>{t.hero.caption1}</span><span>{t.hero.caption2}</span></div>

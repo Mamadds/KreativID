@@ -2,10 +2,15 @@
 
 RewriteEngine On
 
-# Force HTTPS and the bare domain.
-RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^www\. [NC]
+# www.kreativid.com → kreativid.com.
+RewriteCond %{HTTP_HOST} ^www\.kreativid\.com$ [NC]
 RewriteRule ^ https://kreativid.com%{REQUEST_URI} [L,R=301]
+
+# Force HTTPS on whatever domain serves the site (kreativid.com, or the
+# temporary Hostinger address used for testing).
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Unknown paths fall back to the home page.
 ErrorDocument 404 /index.html
