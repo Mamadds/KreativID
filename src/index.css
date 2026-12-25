@@ -94,7 +94,7 @@
 .orbit-mark>b { font-family: var(--display); font-size: 66px; letter-spacing: -7px; font-weight: 500; color: var(--blue); line-height: 1; }
 .orbit-mark>b>span { display: inline-block; font-size: 32px; vertical-align: top; letter-spacing: -3px; padding-top: 3px; }
 .orbit-mark>span { bottom: -25px; white-space: nowrap; }
-.signature-strip { display: flex; gap: 30px; margin-top: 35px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.signature-strip { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 35px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .signature-strip>a { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 10px; letter-spacing: .7px; min-height: 25px; }
 .signature-strip>a>span { color: var(--blue); }
 .signature-strip>a:hover { color: var(--blue); }
@@ -106,7 +106,7 @@
 .studio-symbol::after { content: 'iD'; display: block; font: 500 96px/1 var(--display); letter-spacing: -10px; padding-left: 12px; color: var(--blue); }
 .studio-aside>span { max-width: 190px; }
 .contact-section { border-radius: 3px 65px 3px 3px; }
-@media(max-width:1050px) { .hero h1 { font-size: 7.1vw; }.hero-bottom { flex-wrap: wrap; }.hero-bottom>p { min-width: 45%; }.hero-bottom>.explore-link { display: none; }.signature-strip { gap: 20px; }.signature-strip>a { font-size: 9px; } }
+@media(max-width:1050px) { .hero h1 { font-size: 7.1vw; }.hero-bottom { flex-wrap: wrap; }.hero-bottom>p { min-width: 45%; }.hero-bottom>.explore-link { display: none; }.signature-strip { gap: 4px 20px; }.signature-strip>a { font-size: 9px; } }
 @media(max-width:760px) { .hero-headline { padding-top: 32px; padding-right: 0; }.hero h1 { font-size: clamp(30px, 7.6vw, 57px); line-height: 1.14; }.orbit-mark { display: none; }.signature-strip { gap: 0; margin-top: 25px; flex-wrap: wrap; padding: 5px 0; }.signature-strip>a { font-size: 8px; min-height: 44px; margin-right: 18px; gap: 7px; }.hero-bottom>p { flex-basis: 100%; max-width: 470px; }.hero-playground { border-bottom-right-radius: 45px; }.studio-symbol { width: 48px; height: 68px; }.studio-symbol::after { font-size: 48px; letter-spacing: -5px; padding-left: 3px; padding-top: 8px; }.contact-section { border-top-right-radius: 40px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }
 
