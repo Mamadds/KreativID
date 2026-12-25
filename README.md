@@ -30,14 +30,21 @@ Le formulaire de contact ne fonctionne pas en local (il faut le PHP de Hostinger
 
 ## Mise en ligne
 
-1. On modifie le code, puis `git commit` et `git push` sur la branche `main`.
-2. GitHub Actions (`.github/workflows/deploy.yml`) construit le site et publie `build/client/` sur la branche `deploy`.
-3. Hostinger (hPanel → Sites web → Avancé → **Git**) récupère la branche `deploy` dans `public_html`, automatiquement si le webhook est configuré.
+Le site est hébergé sur l'offre Hostinger (site web classique, plus Horizons).
 
-**Solution de secours sans GitHub :** `npm run build`, puis envoyer le **contenu** de `build/client/` dans `public_html` via le Gestionnaire de fichiers de hPanel (y compris le fichier caché `.htaccess`).
+1. On modifie le code, puis `npm run build`.
+2. On zippe le **contenu** de `build/client/` (avec le fichier caché `.htaccess`), on l'envoie dans `public_html` et on le déploie : via le connecteur Hostinger (Claude le fait : `hosting_files_start-upload` puis `hosting_websites_deploy-static-site-archive`), ou à la main dans hPanel → Gestionnaire de fichiers.
+3. `git commit` et `git push` sur `main` pour garder l'historique sur GitHub. GitHub Actions construit aussi le site sur la branche `deploy` (utile si on branche un jour le déploiement Git de hPanel).
+
+Adresse de test : `marvelous-aquamarine-finch-62.hostingersite.com` (même hébergement). On peut y publier une version pour la vérifier avant kreativid.com. Le formulaire n'y fonctionne pas (il n'accepte que kreativid.com).
+
+## Assistant et WhatsApp
+
+- `src/components/contact-shortcuts.tsx` : le numéro WhatsApp (`WHATSAPP_NUMBER`) et l'identifiant de l'assistant ElevenLabs.
+- L'assistant lui-même (texte d'instructions, voix, langues, limites) se règle dans le tableau de bord ElevenLabs, pas ici. Si le numéro WhatsApp change, il faut aussi le changer dans ses instructions.
 
 ## À savoir
 
 - Le code de ce dossier est la **seule source de vérité**. Ne plus modifier le site dans Horizons : les deux ne se synchronisent pas.
 - La boîte `contact@kreativid.com` doit exister dans Hostinger (Emails) pour que le formulaire fonctionne.
-- L'export d'origine de Horizons est conservé dans `../horizons-export-*.zip`.
+- Les exports Horizons sont conservés dans `../` (`horizons-export-*.zip` d'octobre, `horizons-live-2026-12-25.tar.gz` du 25/12). Ce dernier contient des secrets et les demandes reçues : ne jamais le mettre sur GitHub.
