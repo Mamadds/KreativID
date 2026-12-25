@@ -15,6 +15,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # Unknown paths fall back to the home page.
 ErrorDocument 404 /index.html
 
+# Never list folder contents.
+Options -Indexes
+
 <IfModule mod_headers.c>
 	# Built assets have hashed file names (e.g. index-DJ1V6Iik.css), so they can be cached forever.
 	<FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
@@ -23,6 +26,19 @@ ErrorDocument 404 /index.html
 	<FilesMatch "\.html$">
 		Header set Cache-Control "public, max-age=0, must-revalidate"
 	</FilesMatch>
-	Header set X-Content-Type-Options "nosniff"
-	Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+	# Security headers.
+	# - Browsers only ever use HTTPS for this site (one year; subdomains not included,
+	#   so mail autoconfig keeps working).
+	Header always set Strict-Transport-Security "max-age=31536000"
+	# - No other site may show this one inside a frame (clickjacking).
+	Header always set X-Frame-Options "SAMEORIGIN"
+	Header always set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+	# - Browser features: only the microphone is allowed, for the assistant's voice mode.
+	Header always set Permissions-Policy "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), browsing-topics=()"
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+	# - Do not advertise the PHP version.
+	Header always unset X-Powered-By
+	Header unset X-Powered-By
 </IfModule>

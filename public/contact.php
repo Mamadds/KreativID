@@ -14,6 +14,7 @@ const MAX_PER_HOUR = 5;
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
+header_remove('X-Powered-By');
 
 function respond(int $status, array $body): void
 {
@@ -26,10 +27,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     respond(405, ['error' => 'Method not allowed']);
 }
 
-// Only accept submissions coming from the site itself.
+// Only accept submissions sent by a browser from the site itself. Browsers always
+// send an Origin header with a POST; scripts that leave it out are refused.
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && !in_array(parse_url($origin, PHP_URL_HOST), ALLOWED_HOSTS, true)) {
+if ($origin === '' || !in_array(parse_url($origin, PHP_URL_HOST), ALLOWED_HOSTS, true)) {
     respond(403, ['error' => 'Forbidden']);
+}
+if (stripos((string) ($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json') !== 0) {
+    respond(415, ['error' => 'Unsupported content type']);
 }
 
 // Simple per-IP rate limit, stored in the system temp directory.
@@ -51,6 +56,12 @@ $raw = file_get_contents('php://input', false, null, 0, 20000);
 $data = json_decode((string) $raw, true);
 if (!is_array($data)) {
     respond(400, ['error' => 'Invalid JSON body']);
+}
+
+// Anti-spam trap: the form has a hidden "website" field that people never see. When it
+// is filled in, a bot sent the form: answer as if it worked, but send nothing.
+if (trim((string) ($data['website'] ?? '')) !== '') {
+    respond(200, ['ok' => true]);
 }
 
 $field = fn (string $key, int $max): string => mb_substr(trim((string) ($data[$key] ?? '')), 0, $max);

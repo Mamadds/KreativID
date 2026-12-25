@@ -118,3 +118,6 @@
 @media (hover: hover) { .whatsapp-button:hover::after, .whatsapp-button:focus-visible::after { opacity: 1; } }
 @media (max-width: 600px) { .whatsapp-button { width: 52px; height: 52px; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); } .whatsapp-button svg { width: 26px; height: 26px; } }
 @media (prefers-reduced-motion: reduce) { .whatsapp-button { transition: none; } .whatsapp-button:hover { transform: none; } }
+
+/* Anti-spam trap field in the inquiry form: kept out of sight and out of the tab order. */
+.form-trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }

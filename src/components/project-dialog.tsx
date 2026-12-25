@@ -14,6 +14,8 @@ export function ProjectDialog({ open, onClose }: { open: boolean; onClose: () =>
   const [phone, setPhone] = useState('');
   const [preferred, setPreferred] = useState<'email' | 'phone'>('email');
   const [idea, setIdea] = useState('');
+  // Anti-spam trap: hidden from people, but bots that fill every field fill it too.
+  const [website, setWebsite] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
@@ -46,6 +48,7 @@ export function ProjectDialog({ open, onClose }: { open: boolean; onClose: () =>
           preferredContact: preferred,
           service: t.dialog.options[serviceIdx],
           message: idea.trim(),
+          website,
         }),
       });
       if (!response.ok) throw new Error(`Contact request failed: ${response.status}`);
@@ -75,6 +78,7 @@ export function ProjectDialog({ open, onClose }: { open: boolean; onClose: () =>
     setEmail('');
     setPhone('');
     setIdea('');
+    setWebsite('');
     setServiceIdx(0);
     setPreferred('email');
     setSubmitted(false);
@@ -196,6 +200,19 @@ export function ProjectDialog({ open, onClose }: { open: boolean; onClose: () =>
               rows={4}
             />
             <small>{t.dialog.note}</small>
+
+            <div className="form-trap" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={event => setWebsite(event.target.value)}
+              />
+            </div>
 
             <button className="button button-blue" type="submit" disabled={submitting}>
               {submitting ? t.dialog.submitting : t.dialog.submit}

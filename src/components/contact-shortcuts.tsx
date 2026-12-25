@@ -7,7 +7,11 @@ export const WHATSAPP_NUMBER = '447378785551';
 // ElevenLabs agent "KreativID — Assistant du site". The agent's prompt, voice
 // and limits are managed in the ElevenLabs dashboard, not in this code.
 const ELEVENLABS_AGENT_ID = 'agent_3601maqew33yfcxt6fe6m43yeb53';
-const ELEVENLABS_WIDGET_SCRIPT = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
+// Pinned to one version, with an integrity hash: if the file on unpkg ever changes,
+// the browser refuses to run it. To update: change the version, then recompute the hash
+// (curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A).
+const ELEVENLABS_WIDGET_SCRIPT = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.35.0/dist/index.js';
+const ELEVENLABS_WIDGET_INTEGRITY = 'sha384-DQJX0vl/05nV3wHxwUL07gVha8qWJE5EQCZt3gXW1iAV7+wktICds2Ir+EwAX6Mi';
 
 /**
  * Adds the ElevenLabs chat/voice widget (bottom-right corner). It is created in
@@ -23,6 +27,9 @@ export function ChatWidget() {
     if (!document.querySelector(`script[src="${ELEVENLABS_WIDGET_SCRIPT}"]`)) {
       const script = document.createElement('script');
       script.src = ELEVENLABS_WIDGET_SCRIPT;
+      script.integrity = ELEVENLABS_WIDGET_INTEGRITY;
+      script.crossOrigin = 'anonymous';
+      script.referrerPolicy = 'no-referrer';
       script.async = true;
       script.type = 'text/javascript';
       document.body.appendChild(script);
