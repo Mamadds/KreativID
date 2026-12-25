@@ -42,12 +42,13 @@ Adresse de test : `marvelous-aquamarine-finch-62.hostingersite.com` (même hébe
 
 - `src/components/contact-shortcuts.tsx` : le numéro WhatsApp (`WHATSAPP_NUMBER`) et l'identifiant de l'assistant ElevenLabs.
 - L'assistant lui-même (texte d'instructions, voix, langues, limites) se règle dans le tableau de bord ElevenLabs, pas ici. Si le numéro WhatsApp change, il faut aussi le changer dans ses instructions.
+- **Texte seulement depuis le 25/12/2026** : la voix coûtait environ 400 crédits par minute, contre environ 80 crédits pour une discussion écrite entière. Pour la remettre, côté ElevenLabs : décocher « texte seulement » dans les réglages de conversation, autoriser à nouveau le client à changer ce réglage, et réactiver le choix Texte / Voix dans le widget. Rien à republier sur le site : le micro y est toujours autorisé.
 
 ## Sécurité (mise en place le 25/12/2026)
 
 - **En-têtes** (`public/.htaccess`) : HTTPS imposé (HSTS), interdiction d'afficher le site dans un cadre, seul le micro est autorisé (mode vocal de l'assistant), version de PHP masquée, pas de liste des dossiers.
 - **Formulaire** (`public/contact.php`) : accepté seulement depuis kreativid.com par un navigateur (en-tête Origin obligatoire), en JSON, 5 envois par heure et par visiteur, champ piège invisible `website` contre les robots.
-- **Assistant ElevenLabs** : script figé en version 0.35.0 avec contrôle d'intégrité (`src/components/contact-shortcuts.tsx`, la procédure de mise à jour y est notée). Côté ElevenLabs : utilisable seulement depuis kreativid.com, 20 conversations par jour, 3 en même temps, 5 minutes maximum, enregistrements gardés 90 jours.
+- **Assistant ElevenLabs** : script figé en version 0.35.0 avec contrôle d'intégrité (`src/components/contact-shortcuts.tsx`, la procédure de mise à jour y est notée). Côté ElevenLabs : utilisable seulement depuis kreativid.com, 20 conversations par jour, 3 en même temps, 5 minutes maximum, enregistrements gardés 90 jours. Un visiteur ne peut pas réactiver la voix lui-même (refusé par le serveur, testé) ; il peut seulement choisir la langue.
 - **Emails** : enregistrements SPF et DMARC (`p=none`, surveillance seulement) dans le DNS. Ne pas passer DMARC en `quarantine` avant d'avoir vérifié que les emails du formulaire passent les contrôles.
 - **Hébergement** : SSH désactivé, CDN Hostinger activé, certificat SSL permanent.
 
