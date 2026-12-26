@@ -17,7 +17,7 @@ Quatre vidéos animées au format Reels (1080 × 1920, 30 images par seconde, H.
 
 Le texte important reste au milieu de l'image. Ni les boutons et la légende des Reels, ni le recadrage 4:5 du fil d'actualité ne le cachent.
 
-Les mêmes vidéos servent de Reels sur Instagram (`../instagram/README.md`) et de Shorts sur YouTube (`../youtube/README.md`). Leurs versions horizontales 16:9, pour X et YouTube, sont dans `../videos-16x9/`.
+Les mêmes vidéos servent de Reels sur Instagram (`../instagram/README.md`). Une version avec une marge plus large à droite, pour TikTok, Snapchat Spotlight et les Shorts YouTube, est dans `../videos-9x16/` ; les versions horizontales 16:9, pour X et YouTube, sont dans `../videos-16x9/`.
 
 Les vidéos sont muettes. Au moment de publier, ajoute une musique depuis la bibliothèque de Facebook : ses titres sont autorisés sur la plateforme.
 

@@ -24,16 +24,17 @@ Les visuels reprennent uniquement ce qui figure sur kreativid.com : pas de faux 
 | Instagram | `profile/kreativid-avatar.png` | (aucune) | `posts/` (4:5) + Reels `facebook/reels/` | `stories/` + couvertures `highlights/` |
 | Facebook | `profile/kreativid-avatar.png` | `banners/facebook-cover-1640x624` | `posts/` | `stories/` |
 | LinkedIn (page entreprise) | `profile/kreativid-avatar.png` (logo) | `banners/linkedin-cover-1128x191` | `posts/` + carrousel en PDF (`pdf/`) | (aucune) |
-| TikTok | `profile/kreativid-avatar.png` | (aucune) | carrousel en mode photo | `stories/` |
+| TikTok | `profile/kreativid-avatar.png` | (aucune) | vidéos `videos-9x16/` + mode photo `photos-9x16/` | (aucune) |
 | X | `profile/kreativid-avatar.png` | `banners/x-header-1500x500` | `posts/` + vidéos `videos-16x9/` | (aucune) |
-| YouTube | `profile/kreativid-avatar.png` | `banners/youtube-banner-2560x1440` | `videos-16x9/00-presentation` + Shorts `facebook/reels/` | (aucune) |
-| Snapchat | `profile/kreativid-avatar.png` | (aucune) | (aucune) | `stories/` |
+| YouTube | `profile/kreativid-avatar.png` | `banners/youtube-banner-2560x1440` | `videos-16x9/00-presentation` + Shorts `videos-9x16/` | (aucune) |
+| Snapchat | `profile/kreativid-avatar.png` | (aucune) | Spotlight `videos-9x16/` | `stories/` + carrousel `photos-9x16/` |
 
 Les réseaux recadrent la photo de profil en rond : l'avatar est prévu pour ça.
 
-**Les vidéos animées** existent en deux formats, avec les mêmes textes et le même minutage :
+**Les vidéos animées** existent en trois versions, avec les mêmes textes et le même minutage :
 
-- `facebook/reels/` : vertical 9:16, pour les Reels Facebook et Instagram, les Shorts YouTube, TikTok et Snapchat Spotlight ;
+- `facebook/reels/` : vertical 9:16, pour les Reels Facebook et Instagram ;
+- `videos-9x16/` : les mêmes, avec une marge plus large à droite, pour TikTok, Snapchat Spotlight et les Shorts YouTube, qui posent une colonne de boutons sur la droite ;
 - `videos-16x9/` : horizontal 16:9, pour X, YouTube et LinkedIn. `00-presentation` réunit les quatre vidéos en une seule de 61 secondes, pour YouTube.
 
 Les bannières laissent libre la zone où chaque réseau pose la photo de profil : en bas à gauche sur X et LinkedIn. Le contenu de la bannière Facebook reste au centre pour survivre au recadrage sur mobile. Sur la bannière YouTube, le texte et le badge restent dans la zone centrale que tous les écrans affichent.
@@ -281,7 +282,7 @@ Tu peux ajouter un hashtag de ville ou de pays (#Dakar, #Abidjan…) si tu veux 
 
 Le lien s'ajoute avec le sticker « Lien » sur Instagram et Facebook, et avec le trombone sur Snapchat. La story contact garde un espace libre sous le numéro pour ce sticker.
 
-Le haut et le bas des stories restent vides : c'est là que les applis affichent le nom du compte et la barre de réponse. Sur TikTok, les boutons de la colonne de droite ne recouvrent aucun texte.
+Le haut et le bas des stories restent vides : c'est là que les applis affichent le nom du compte et la barre de réponse. Sur TikTok, qui ajoute une colonne de boutons à droite et la légende en bas, publie plutôt les versions de `photos-9x16/`.
 
 **À la une (Instagram).** Les couvertures sont dans `highlights/`, une par discipline plus une pour le contact :
 
@@ -317,14 +318,16 @@ Le haut et le bas des stories restent vides : c'est là que les applis affichent
 - Phase 1, sans demander à personne de s'abonner : réglages de la chaîne, calendrier, titres et descriptions dans `youtube/README.md`.
 
 **Snapchat**
-- Crée le compte avec l'identifiant choisi, puis active un profil public dans les réglages.
-- Ajoute la photo, la bio, le site web et la catégorie.
-- Le profil public sert à publier les stories (`stories/`) et, plus tard, des vidéos sur Spotlight.
+- Crée le compte avec l'identifiant `kreatividentity`, puis un profil public : photo, bio, site web et catégorie.
+- Les stories du kit (`stories/`) se publient telles quelles, avec un lien joint par le trombone. Les vidéos vont sur Spotlight, dans leur version `videos-9x16/`.
 - Tu pourras ensuite télécharger ton Snapcode dans l'appli : envoie-le-moi si tu veux l'afficher sur le site.
+- Phase 1, sans demander à personne de s'abonner : réglages, calendrier sur deux semaines et légendes Spotlight dans `snapchat/README.md`.
 
 **TikTok**
-- Le carrousel se publie en « mode photo », c'est-à-dire plusieurs images avec une musique.
-- Le lien cliquable dans la bio peut demander un compte Business ou un nombre minimum d'abonnés, selon le pays. En attendant, écris kreativid.com en toutes lettres dans la bio.
+- Passe en compte Entreprise. Tu n'auras alors que les « Sons commerciaux », libres de droits pour une marque.
+- Le lien cliquable dans la bio peut demander 1 000 abonnés ou une preuve d'immatriculation de l'entreprise, selon le pays. En attendant, écris kreativid.com en toutes lettres dans la bio.
+- Publie les vidéos de `videos-9x16/` et, en mode photo, les images de `photos-9x16/` : les boutons de droite et la légende ne recouvrent aucun texte.
+- Phase 1, sans demander à personne de s'abonner : calendrier sur deux semaines et légendes dans `tiktok/README.md`.
 
 **LinkedIn**
 - Crée une page entreprise. Le logo est l'avatar, la bannière est `linkedin-cover-1128x191`. Ajoute le slogan, la section « À propos » et le site.
@@ -400,4 +403,4 @@ powershell -File render-social.ps1 -OutDir <dossier-sortie>
 
 Le dossier des polices doit contenir Space Grotesk (Medium, Bold) et Manrope (Regular, SemiBold, Bold), gratuites sur Google Fonts : celles de `../charte-graphique/fonts/` conviennent. Le rendu utilise Microsoft Edge. Ajoute `-ExecutionPolicy Bypass` après `powershell` si Windows refuse de lancer le script. Pour ne refaire qu'un visuel, ajoute `-Only <nom>`, par exemple `-Only youtube`.
 
-Les vidéos se refont avec `facebook-motion.cjs` (verticales) et `landscape-motion.cjs` (16:9), puis `render-motion.cjs` : voir `facebook/README.md` et `x/README.md`.
+Les vidéos se refont avec `facebook-motion.cjs` (verticales, et `--tiktok` pour `videos-9x16/`) et `landscape-motion.cjs` (16:9), puis `render-motion.cjs` ; les images de `photos-9x16/` avec `photos-9x16.py` : voir `facebook/README.md`, `x/README.md` et `tiktok/README.md`. Refais `photos-9x16/` après chaque changement des publications ou des stories.

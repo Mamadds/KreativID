@@ -12,14 +12,14 @@ Comme sur Facebook, pendant cette phase on présente le studio sans rien demande
 | Bannière | `../banners/youtube-banner-2560x1440-fr.png` (ou `-en`) |
 | Vidéo de présentation (16:9, 61 s) | `../videos-16x9/00-presentation-fr.mp4` |
 | Sa miniature | `../videos-16x9/00-presentation-fr-cover.png` |
-| Shorts (9:16) | `../facebook/reels/` : les mêmes vidéos que les Reels |
+| Shorts (9:16) | `../videos-9x16/` : les vidéos des Reels, avec une marge plus large à droite |
 | Filigrane, pour la phase 2 | `../profile/youtube-watermark-150.png` |
 
 **Bannière.** YouTube affiche la même image partout, mais la recadre selon l'écran. Tout le texte et le badge sont dans la zone centrale que tous les écrans montrent (1546 × 423 px). Les formes autour (bloc bleu, carte citron, blocs lavande et encre) n'apparaissent que sur ordinateur et sur télévision.
 
 **Vidéo de présentation.** Ce sont les quatre vidéos animées, à la suite, en 16:9 : KID., les cinq disciplines, Signal, puis le processus. Les chapitres sont dans la description.
 
-**Shorts.** Les vidéos verticales des Reels conviennent telles quelles : YouTube traite automatiquement une vidéo verticale de moins de 3 minutes comme un Short.
+**Shorts.** Ce sont les vidéos verticales des Reels, dans leur version pour TikTok : la colonne de boutons des Shorts, à droite, ne recouvre aucun texte. YouTube traite automatiquement une vidéo verticale de moins de 3 minutes comme un Short.
 
 Toutes les vidéos sont muettes. Ajoute une musique de la bibliothèque audio de YouTube : ses titres sont libres de droits sur la plateforme (voir « Publier » plus bas).
 
@@ -72,10 +72,10 @@ kreativid.com
 |---|---|---|
 | J0 | Préparer la chaîne. Ne rien publier encore. | |
 | J1 | Vidéo de présentation, avec sa miniature et ses chapitres | `../videos-16x9/00-presentation-fr.mp4` |
-| J2 | Short « KID. » | `../facebook/reels/01-kid-fr.mp4` |
-| J3 | Short « Signal, par exemple » | `../facebook/reels/03-signal-fr.mp4` |
-| J4 | Short « Processus » | `../facebook/reels/04-process-fr.mp4` |
-| J5 | Short « Cinq disciplines » | `../facebook/reels/02-disciplines-fr.mp4` |
+| J2 | Short « KID. » | `../videos-9x16/01-kid-fr.mp4` |
+| J3 | Short « Signal, par exemple » | `../videos-9x16/03-signal-fr.mp4` |
+| J4 | Short « Processus » | `../videos-9x16/04-process-fr.mp4` |
+| J5 | Short « Cinq disciplines » | `../videos-9x16/02-disciplines-fr.mp4` |
 | Ensuite | Tes propres réalisations, en particulier les films IA d'Off Script | |
 
 Deux à trois publications par semaine suffisent, par exemple le mardi et le jeudi.

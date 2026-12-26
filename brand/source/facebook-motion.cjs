@@ -1,8 +1,9 @@
 // KreativID Facebook, phase 1: four short animated videos (Reels and feed, 1080x1920, 30 fps), FR + EN.
 // Writes one animated HTML page per video plus motion-jobs.json; render-motion.cjs turns them into MP4.
-// Usage: node facebook-motion.cjs <fontDir> <brandDir> <outDir>
+// Usage: node facebook-motion.cjs <fontDir> <brandDir> <outDir> [--tiktok]
 //   fontDir : SpaceGrotesk-Medium/Bold.ttf + Manrope-Regular/SemiBold/Bold.ttf (Google Fonts, OFL)
 //   brandDir: the brand/ folder (kreativid-wordmark*.svg, kreativid-badge.svg)
+//   --tiktok: writes the TikTok and Snapchat version instead (folder videos-9x16/ rather than reels/), see SAFE_CSS.
 // Safe area: key text stays between y=380 and y=1390 (every scene is shifted down 90 px), so neither the Reels caption and buttons
 // (bottom and right) nor the 4:5 crop of the feed (y 285 to 1635) ever cut it.
 // No call to follow, like or join the Page: phase 1 only shows who KreativID is.
@@ -183,6 +184,11 @@ body{position:relative;background:var(--paper);color:var(--ink);font-family:MR;-
 .end-url{position:absolute;left:0;right:0;text-align:center;font-family:SG;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 `;
 const BASE_CSS = baseCss(W, H, 90);
+// TikTok and Snapchat Spotlight show a wider column of buttons on the right than Reels (up to ~170 px from the edge,
+// from about y=950 down). Their version shrinks the content of every scene to 88 % and moves it 45 px left, so text
+// runs from x=99 to x=891 and from y=460 to y=1350, while the scene backgrounds still fill the frame.
+// `scale` and `translate` add to the `transform` of the drift animation instead of replacing it.
+const SAFE_CSS = '.sc{scale:.88;translate:-45px 0}';
 const SEEK_JS = `<script>
 window.__seek=function(ms){
   document.getAnimations().forEach(function(a){a.pause();a.currentTime=ms;});
@@ -451,15 +457,17 @@ function reelProcess(lang) {
 }
 
 function main() {
-  const [fontDir, brandDir, outDir] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const tiktok = args.includes('--tiktok');
+  const [fontDir, brandDir, outDir] = args.filter((a) => a !== '--tiktok');
   if (!fontDir || !brandDir || !outDir) {
-    console.error('Usage: node facebook-motion.cjs <fontDir> <brandDir> <outDir>');
+    console.error('Usage: node facebook-motion.cjs <fontDir> <brandDir> <outDir> [--tiktok]');
     process.exit(1);
   }
   const srcDir = path.join(outDir, 'src');
   copyAssets(fontDir, brandDir, srcDir);
   const jobs = [];
-  video = videoWriter({ srcDir, jobs, base: BASE_CSS, w: W, h: H, fps: FPS, folder: 'reels' });
+  video = videoWriter({ srcDir, jobs, base: tiktok ? BASE_CSS + SAFE_CSS : BASE_CSS, w: W, h: H, fps: FPS, folder: tiktok ? 'videos-9x16' : 'reels' });
   for (const lang of ['fr', 'en']) { reelKid(lang); reelDisciplines(lang); reelSignal(lang); reelProcess(lang); }
   fs.writeFileSync(path.join(outDir, 'motion-jobs.json'), JSON.stringify(jobs, null, 1));
   console.log(`${jobs.length} animated pages written to ${srcDir}`);
