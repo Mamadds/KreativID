@@ -44,6 +44,12 @@ Adresse de test : `marvelous-aquamarine-finch-62.hostingersite.com` (même hébe
 - L'assistant lui-même (texte d'instructions, voix, langues, limites) se règle dans le tableau de bord ElevenLabs, pas ici. Si le numéro WhatsApp change, il faut aussi le changer dans ses instructions.
 - **Texte seulement depuis le 25/12/2026** : la voix coûtait environ 400 crédits par minute, contre environ 80 crédits pour une discussion écrite entière. Pour la remettre, côté ElevenLabs : décocher « texte seulement » dans les réglages de conversation, autoriser à nouveau le client à changer ce réglage, et réactiver le choix Texte / Voix dans le widget. Rien à republier sur le site : le micro y est toujours autorisé.
 
+## Mesure d'audience (depuis le 26/12/2026)
+
+- **Cloudflare Web Analytics** compte les visites sans cookies ni données personnelles, donc sans bandeau de consentement. Les chiffres se lisent dans Cloudflare, menu « Analytics & logs », puis « Web analytics ».
+- Le code est dans `src/components/analytics.tsx` (le jeton `CLOUDFLARE_BEACON_TOKEN` est public par nature). Il ne se charge que sur kreativid.com et www.kreativid.com : l'adresse de test et les aperçus locaux ne sont pas comptés.
+- Le domaine kreativid.com reste géré par Hostinger. Ne pas changer ses serveurs de noms (« nameservers ») pour Cloudflare : les emails et le site dépendent de la zone DNS Hostinger.
+
 ## Sécurité (mise en place le 25/12/2026)
 
 - **En-têtes** (`public/.htaccess`) : HTTPS imposé (HSTS), interdiction d'afficher le site dans un cadre, seul le micro est autorisé (mode vocal de l'assistant), version de PHP masquée, pas de liste des dossiers.
