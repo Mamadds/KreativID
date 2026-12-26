@@ -183,11 +183,10 @@ Chacune de ces actions revient à demander aux gens de rejoindre la Page :
 
 Tu peux en revanche répondre à chaque commentaire et à chaque message. Tu peux aussi poser une question en légende, comme celle du carrousel : c'est une conversation, pas un appel à s'abonner.
 
-Le lien de la Page n'est pas encore sur kreativid.com : ni dans le pied de page, ni dans les données lues par Google, ni dans les réponses de l'assistant. Il y sera ajouté au passage à la phase 2.
+Depuis le 26 décembre, le lien de la Page figure sur kreativid.com : dans le pied de page et dans les données lues par Google. C'est un simple lien, pas un appel à s'abonner. Il reste à l'ajouter aux réponses de l'assistant du site.
 
 ## Phase 2, quand tu seras prêt
 
-- Ajouter le lien de la Page sur le site.
 - Inviter tes contacts et partager la Page.
 - Ajouter un appel à suivre la Page dans les légendes.
 - Booster les meilleures publications.

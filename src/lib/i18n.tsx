@@ -194,6 +194,7 @@ const en = {
 	footer: {
 		tagline: 'Creative minds. Digital possibilities.',
 		note: 'Made with intention.',
+		newTab: 'opens in a new tab',
 	},
 	dialog: {
 		label: 'LET’S FIND YOUR STARTING POINT',
@@ -430,6 +431,7 @@ const fr: Dict = {
 	footer: {
 		tagline: 'Esprits créatifs. Possibilités numériques.',
 		note: 'Fait avec intention.',
+		newTab: 's’ouvre dans un nouvel onglet',
 	},
 	dialog: {
 		label: 'TROUVONS VOTRE POINT DE DÉPART',
