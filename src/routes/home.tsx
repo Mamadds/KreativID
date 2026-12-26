@@ -15,7 +15,7 @@ import { Contact } from '@/components/home/contact';
 import { ChatWidget, WhatsAppButton } from '@/components/contact-shortcuts';
 
 export function meta({ location }: Route.MetaArgs) {
-  return seo({ location }, { title: 'KreativID — Not off the shelf. Off the script.', description: 'The brain of a product. The soul of a brand. KreativID makes mobile apps, SaaS, brand identities, data dashboards and AI-made films, with logic and character.' });
+  return seo({ location }, { title: 'KreativID — Not off the shelf. Off the script.', description: 'The brain of a product. The soul of a brand. KreativID makes mobile apps, SaaS, brand identities, data dashboards and AI-made films, with logic and character.', image: '/og-image.png' });
 }
 
 export default function HomePage() {
