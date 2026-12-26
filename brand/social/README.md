@@ -318,6 +318,7 @@ Le haut et le bas des stories restent vides : c'est là que les applis affichent
 **Facebook**
 - Crée une Page. Ajoute la photo, la bannière, la bio, la catégorie et le site.
 - Ajoute ensuite le bouton d'action WhatsApp si ton numéro est relié à la Page.
+- Phase 1, sans demander à personne de rejoindre la Page : quatre vidéos animées pour les Reels, un calendrier sur deux semaines et les légendes, dans `facebook/README.md`.
 
 **Instagram**
 - Passe en compte professionnel (Entreprise) pour avoir les boutons de contact et les statistiques.
