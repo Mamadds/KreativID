@@ -2,6 +2,8 @@
 
 Les fichiers officiels du logo. Les lettres sont vectorisées : les SVG s'affichent partout de la même façon, sans avoir besoin de la police.
 
+La charte graphique complète (ton, couleurs, typographies, mise en page, composants), en PDF prêt à imprimer, est dans [`charte-graphique/`](charte-graphique/README.md).
+
 ## Quel fichier pour quel usage
 
 | Fichier | Usage |

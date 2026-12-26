@@ -1,0 +1,78 @@
+/* KreativID — Charte graphique — generated from tokens.json */
+:root, [data-theme="light"] {
+	--paper: #faf9f5;
+	--ink: #1d2027;
+	--blue: #414cf1;
+	--blue-light: #e9eaff;
+	--lime: #e5f2ac;
+	--lavender: #d8d5f4;
+	--line: #deded7;
+	--quiet: #686a70;
+	--white: #ffffff;
+	--blue-hover: #313cd8;
+	--lime-edge: #dae79e;
+	--sketch: #eeefea;
+	--sketch-line: #d9ddd1;
+	--numeral: #b9bab7;
+	--error: hsl(0, 70%, 48%);
+	--whatsapp: #25d366;
+	--shadow-object: 0 22px 25px -18px #4c514b45;
+	--shadow-device: 10px 22px 30px #30303e20;
+	--shadow-screen: 0 24px 25px -15px #45464d40;
+	--shadow-note: 0 4px 15px #24262c08;
+	--shadow-float: 0 6px 20px rgba(29, 32, 39, .22);
+}
+:root {
+	--page-margin: 5%;
+	--content-max: 1360px;
+	--header-height: 104px;
+	--section-y: 90px;
+	--section-y-mobile: 57px;
+	--heading-top: 40px;
+	--heading-bottom: 45px;
+	--row-y: 34px;
+	--grid-gap: 28px;
+	--card-pad: 20px;
+	--dialog-pad: 40px;
+	--field-pad: 12px;
+	--grid-pitch: 36px;
+	--radius-xs: 3px;
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-lg: 12px;
+	--radius-dialog: 14px;
+	--radius-signature: 65px;
+	--radius-signature-sm: 45px;
+	--radius-round: 50%;
+	--tilt-card: -9deg;
+	--tilt-screen: -6deg;
+	--tilt-badge: 7deg;
+	--tilt-device: 8deg;
+	--tilt-phone: 12deg;
+	--font-display: 'Space Grotesk', sans-serif;
+	--font-body: 'Manrope', sans-serif;
+}
+.hero { font-family: var(--font-display); font-size: 108px; line-height: 1.04; letter-spacing: -0.065em; font-weight: 500; }
+.contact-title { font-family: var(--font-display); font-size: 87px; line-height: 1.05; letter-spacing: -0.06em; font-weight: 500; }
+.section-title { font-family: var(--font-display); font-size: 64px; line-height: 1.09; letter-spacing: -0.05em; font-weight: 500; }
+.numeral { font-family: var(--font-display); font-size: 44px; letter-spacing: -3px; font-weight: 400; }
+.dialog-title { font-family: var(--font-display); font-size: 37px; line-height: 1.08; letter-spacing: -1.8px; font-weight: 500; }
+.price { font-family: var(--font-display); font-size: 30px; line-height: 1.3; letter-spacing: -1px; font-weight: 500; }
+.step-number { font-family: var(--font-display); font-size: 35px; letter-spacing: -2px; font-weight: 400; }
+.offer-title { font-family: var(--font-display); font-size: 28px; letter-spacing: -1px; font-weight: 500; }
+.service-title { font-family: var(--font-display); font-size: 26px; letter-spacing: -1.1px; font-weight: 500; }
+.step-title { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.8px; font-weight: 500; }
+.wordmark-text { font-family: var(--font-display); font-size: 37px; line-height: 1; letter-spacing: -2.8px; font-weight: 700; }
+.lead { font-family: var(--font-body); font-size: 14px; line-height: 1.8; font-weight: 400; }
+.body { font-family: var(--font-body); font-size: 13px; line-height: 1.9; font-weight: 400; }
+.body-sm { font-family: var(--font-body); font-size: 12px; line-height: 1.8; font-weight: 400; }
+.ui { font-family: var(--font-body); font-size: 13px; font-weight: 600; }
+.label { font-family: var(--font-body); font-size: 9px; letter-spacing: 1.5px; font-weight: 600; }
+.caption { font-family: var(--font-body); font-size: 10px; line-height: 1.5; font-weight: 400; }
+.tag-text { font-family: var(--font-body); font-size: 8px; font-weight: 400; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
