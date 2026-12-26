@@ -17,6 +17,8 @@ Quatre vidéos animées au format Reels (1080 × 1920, 30 images par seconde, H.
 
 Le texte important reste au milieu de l'image. Ni les boutons et la légende des Reels, ni le recadrage 4:5 du fil d'actualité ne le cachent.
 
+Les mêmes vidéos servent de Reels sur Instagram (`../instagram/README.md`) et de Shorts sur YouTube (`../youtube/README.md`). Leurs versions horizontales 16:9, pour X et YouTube, sont dans `../videos-16x9/`.
+
 Les vidéos sont muettes. Au moment de publier, ajoute une musique depuis la bibliothèque de Facebook : ses titres sont autorisés sur la plateforme.
 
 ## Calendrier sur deux semaines
@@ -193,7 +195,7 @@ Depuis le 26 décembre, le lien de la Page figure sur kreativid.com : dans le pi
 
 ## Refaire les vidéos
 
-Les vidéos sont générées à partir des textes du site. Pour changer un texte ou un minutage, modifie `../../source/facebook-motion.cjs`, puis lance :
+Les vidéos sont générées à partir des textes du site. Pour changer un texte ou un minutage, modifie `../../source/facebook-motion.cjs` : les vidéos 16:9 reprennent les mêmes textes, refais-les aussi (voir `../x/README.md`). Puis lance :
 
 ```
 node facebook-motion.cjs <dossier-polices> <dossier-brand> <dossier-sortie>

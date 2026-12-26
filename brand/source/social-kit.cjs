@@ -261,6 +261,34 @@ function banners(lang) {
 <div class="badge"><img src="assets/kreativid-badge.svg" alt=""><span>${t.orbit}</span></div>
 <div class="rule"></div>
 <div class="strip"><div class="svc">${svcStrip(t)}</div><div class="url">kreativid.com</div></div>`);
+
+  // YouTube channel banner 2560x1440. Every device shows the centre 1546x423 (x 507-2053, y 508-931):
+  // all text and the badge stay there. Computers show the full-width band (y 508-931), TVs the whole
+  // image: the shapes around the safe area (blue block with the signature corner, lime card, lavender
+  // and ink blocks, as on the cover of the brand guidelines) only fill those wider views.
+  page(`banners/youtube-banner-2560x1440-${lang}`, 2560, 1440, 'paper', `
+.dots{position:absolute;left:2130px;top:0;width:430px;height:1050px;background:var(--blue);border-bottom-left-radius:150px;
+  background-image:radial-gradient(circle,var(--paper) 0 2.6px,transparent 3.2px);background-size:36px 36px;background-position:18px 18px}
+.card{position:absolute;left:150px;top:585px;width:250px;height:290px;background:var(--lime);border:1.5px solid #dae79e;border-radius:4px;transform:rotate(-9deg);box-shadow:0 22px 25px -18px #4c514b45}
+.lav{position:absolute;left:640px;top:1060px;width:340px;height:220px;background:var(--lav);border-radius:12px}
+.lav::after{content:'';position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:var(--blue)}
+.inkb{position:absolute;left:2130px;top:1110px;width:430px;height:220px;background:var(--ink);border-radius:4px 0 0 4px}
+.lbl{position:absolute;left:560px;top:540px;font-size:20px;letter-spacing:3px;gap:13px}
+.lbl i{width:11px;height:11px}
+.hl{left:560px;top:584px;font-size:112px}
+.badge{left:1750px;top:566px;width:230px}
+.badge span{font-size:15px;letter-spacing:3.4px;margin-top:18px}
+.rule{left:560px;right:560px;top:850px}
+.strip{position:absolute;left:560px;right:560px;top:870px;font-size:19px;letter-spacing:2px}
+.strip .svc span{margin-right:30px}
+.url{font-size:28px}
+`, `
+<div class="dots"></div><div class="card"></div><div class="lav"></div><div class="inkb"></div>
+<div class="lbl"><i></i>${t.top}</div>
+<h1 class="h abs hl" data-fit="1080">${lines(t.banner)}</h1>
+<div class="badge"><img src="assets/kreativid-badge.svg" alt=""><span>${t.orbit}</span></div>
+<div class="rule"></div>
+<div class="strip"><div class="svc">${svcStrip(t)}</div><div class="url">kreativid.com</div></div>`);
 }
 
 // ============ POSTS 1080x1350 ============

@@ -10,18 +10,15 @@
 const fs = require('fs');
 const path = require('path');
 
-const [fontDir, brandDir, outDir] = process.argv.slice(2);
-if (!fontDir || !brandDir || !outDir) {
-  console.error('Usage: node facebook-motion.cjs <fontDir> <brandDir> <outDir>');
-  process.exit(1);
+// Copies the fonts and logos the animated pages load into <srcDir>/assets.
+function copyAssets(fontDir, brandDir, srcDir) {
+  const assetDir = path.join(srcDir, 'assets');
+  fs.mkdirSync(assetDir, { recursive: true });
+  for (const f of ['SpaceGrotesk-Medium.ttf', 'SpaceGrotesk-Bold.ttf', 'Manrope-Regular.ttf', 'Manrope-SemiBold.ttf', 'Manrope-Bold.ttf'])
+    fs.copyFileSync(path.join(fontDir, f), path.join(assetDir, f));
+  for (const f of ['kreativid-wordmark.svg', 'kreativid-wordmark-on-dark.svg', 'kreativid-wordmark-white.svg', 'kreativid-badge.svg'])
+    fs.copyFileSync(path.join(brandDir, f), path.join(assetDir, f));
 }
-const srcDir = path.join(outDir, 'src');
-const assetDir = path.join(srcDir, 'assets');
-fs.mkdirSync(assetDir, { recursive: true });
-for (const f of ['SpaceGrotesk-Medium.ttf', 'SpaceGrotesk-Bold.ttf', 'Manrope-Regular.ttf', 'Manrope-SemiBold.ttf', 'Manrope-Bold.ttf'])
-  fs.copyFileSync(path.join(fontDir, f), path.join(assetDir, f));
-for (const f of ['kreativid-wordmark.svg', 'kreativid-wordmark-on-dark.svg', 'kreativid-wordmark-white.svg', 'kreativid-badge.svg'])
-  fs.copyFileSync(path.join(brandDir, f), path.join(assetDir, f));
 
 const W = 1080, H = 1920, FPS = 30;
 const NB = '\u00a0';
@@ -128,7 +125,8 @@ const C = {
 // ---------- page shell and motion system ----------
 // Every element animates with a CSS animation whose delay is --d and duration --t.
 // render-motion.cjs pauses them all and calls window.__seek(ms) for each frame.
-const BASE_CSS = `
+// w, h: frame size; shift: how far every scene is moved down (90 px in the vertical videos).
+const baseCss = (w, h, shift) => `
 @font-face{font-family:SG;src:url(assets/SpaceGrotesk-Medium.ttf);font-weight:500}
 @font-face{font-family:SG;src:url(assets/SpaceGrotesk-Bold.ttf);font-weight:700}
 @font-face{font-family:MR;src:url(assets/Manrope-Regular.ttf);font-weight:400}
@@ -137,7 +135,7 @@ const BASE_CSS = `
 :root{--blue:#414cf1;--lime:#e5f2ac;--ink:#1d2027;--paper:#faf9f5;--line:#deded7;--quiet:#686a70;--lav:#d8d5f4;--bl:#e9eaff;
   --out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.77,0,.18,1);--back:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;--t:initial}
-html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden}
+html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden}
 body{position:relative;background:var(--paper);color:var(--ink);font-family:MR;-webkit-font-smoothing:antialiased}
 .paper{background:var(--paper);color:var(--ink)}
 .blue{background:var(--blue);color:var(--paper)}
@@ -147,7 +145,7 @@ body{position:relative;background:var(--paper);color:var(--ink);font-family:MR;-
 .scene{position:absolute;inset:0;overflow:hidden;animation:wipe var(--t,750ms) var(--io) var(--d,0ms) both}
 .scene.right{animation-name:wipeR}
 .scene.first{animation:none}
-.sc{position:absolute;left:0;right:0;top:90px;height:${H}px;animation:drift var(--len,5000ms) linear var(--d,0ms) both}
+.sc{position:absolute;left:0;right:0;top:${shift}px;height:${h}px;animation:drift var(--len,5000ms) linear var(--d,0ms) both}
 .lbl{position:absolute;left:90px;top:300px;font-family:SG;font-weight:500;font-size:22px;letter-spacing:2.6px;text-transform:uppercase;display:flex;align-items:center;gap:13px;white-space:nowrap}
 .lbl i{display:block;width:11px;height:11px;border-radius:50%;background:var(--blue);flex:none}
 .blue .lbl i,.ink .lbl i{background:var(--lime)}
@@ -184,6 +182,7 @@ body{position:relative;background:var(--paper);color:var(--ink);font-family:MR;-
 .end-wm img{display:block}
 .end-url{position:absolute;left:0;right:0;text-align:center;font-family:SG;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 `;
+const BASE_CSS = baseCss(W, H, 90);
 const SEEK_JS = `<script>
 window.__seek=function(ms){
   document.getAnimations().forEach(function(a){a.pause();a.currentTime=ms;});
@@ -199,13 +198,17 @@ document.fonts.ready.then(function(){
 });
 </script>`;
 
-const jobs = [];
-function video(name, lang, durationMs, posterMs, css, body) {
-  const file = `${name}-${lang}`;
-  const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${BASE_CSS}${css}</style></head><body>${body}${SEEK_JS}</body></html>`;
-  fs.writeFileSync(path.join(srcDir, `${file}.html`), html);
-  jobs.push({ html: `${file}.html`, out: `reels/${file}.mp4`, poster: `reels/${file}-cover.png`, posterMs, w: W, h: H, fps: FPS, duration: durationMs / 1000 });
+// Returns a video(name, lang, durationMs, posterMs, css, body) function that writes the animated page into
+// srcDir and adds its render job (MP4 and cover image in <folder>/) to jobs.
+function videoWriter({ srcDir, jobs, base, w, h, fps, folder }) {
+  return function video(name, lang, durationMs, posterMs, css, body) {
+    const file = `${name}-${lang}`;
+    const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${base}${css}</style></head><body>${body}${SEEK_JS}</body></html>`;
+    fs.writeFileSync(path.join(srcDir, `${file}.html`), html);
+    jobs.push({ html: `${file}.html`, out: `${folder}/${file}.mp4`, poster: `${folder}/${file}-cover.png`, posterMs, w, h, fps, duration: durationMs / 1000 });
+  };
 }
+let video; // set by main()
 
 // helpers: d(ms[, t]) sets delay and duration; lines() writes masked heading lines
 const d = (ms, t) => ` style="--d:${ms}ms${t ? `;--t:${t}ms` : ''}"`;
@@ -447,6 +450,21 @@ function reelProcess(lang) {
   video('04-process', lang, 14400, 2900, css, body);
 }
 
-for (const lang of ['fr', 'en']) { reelKid(lang); reelDisciplines(lang); reelSignal(lang); reelProcess(lang); }
-fs.writeFileSync(path.join(outDir, 'motion-jobs.json'), JSON.stringify(jobs, null, 1));
-console.log(`${jobs.length} animated pages written to ${srcDir}`);
+function main() {
+  const [fontDir, brandDir, outDir] = process.argv.slice(2);
+  if (!fontDir || !brandDir || !outDir) {
+    console.error('Usage: node facebook-motion.cjs <fontDir> <brandDir> <outDir>');
+    process.exit(1);
+  }
+  const srcDir = path.join(outDir, 'src');
+  copyAssets(fontDir, brandDir, srcDir);
+  const jobs = [];
+  video = videoWriter({ srcDir, jobs, base: BASE_CSS, w: W, h: H, fps: FPS, folder: 'reels' });
+  for (const lang of ['fr', 'en']) { reelKid(lang); reelDisciplines(lang); reelSignal(lang); reelProcess(lang); }
+  fs.writeFileSync(path.join(outDir, 'motion-jobs.json'), JSON.stringify(jobs, null, 1));
+  console.log(`${jobs.length} animated pages written to ${srcDir}`);
+}
+
+// The landscape videos (landscape-motion.cjs) reuse the copy, icons, motion system and helpers.
+module.exports = { C, NB, icon, SERVICE_ICONS, baseCss, SEEK_JS, d, lines, scene, wordmark, smoothPath, copyAssets, videoWriter };
+if (require.main === module) main();

@@ -1,6 +1,6 @@
 # Kit réseaux sociaux KreativID
 
-Tout ce qu'il faut pour ouvrir et lancer les comptes Instagram, Facebook, LinkedIn, TikTok, X et Snapchat : images aux bons formats, bios prêtes à coller, légendes des premières publications et calendrier de lancement.
+Tout ce qu'il faut pour ouvrir et lancer les comptes Instagram, Facebook, YouTube, LinkedIn, TikTok, X et Snapchat : images aux bons formats, bios prêtes à coller, légendes des premières publications et calendrier de lancement.
 
 Chaque visuel existe en français (`-fr`) et en anglais (`-en`). Mon conseil : publie en français par défaut, puisque tes offres sont en francs CFA. Garde les versions anglaises pour LinkedIn ou X si tu vises aussi des clients anglophones.
 
@@ -18,16 +18,22 @@ Les visuels reprennent uniquement ce qui figure sur kreativid.com : pas de faux 
 
 | Réseau | Photo de profil | Bannière | Publications | Stories |
 |---|---|---|---|---|
-| Instagram | `profile/kreativid-avatar.png` | (aucune) | `posts/` (4:5) | `stories/` + couvertures `highlights/` |
+| Instagram | `profile/kreativid-avatar.png` | (aucune) | `posts/` (4:5) + Reels `facebook/reels/` | `stories/` + couvertures `highlights/` |
 | Facebook | `profile/kreativid-avatar.png` | `banners/facebook-cover-1640x624` | `posts/` | `stories/` |
 | LinkedIn (page entreprise) | `profile/kreativid-avatar.png` (logo) | `banners/linkedin-cover-1128x191` | `posts/` + carrousel en PDF (`pdf/`) | (aucune) |
 | TikTok | `profile/kreativid-avatar.png` | (aucune) | carrousel en mode photo | `stories/` |
-| X | `profile/kreativid-avatar.png` | `banners/x-header-1500x500` | `posts/` | (aucune) |
+| X | `profile/kreativid-avatar.png` | `banners/x-header-1500x500` | `posts/` + vidéos `videos-16x9/` | (aucune) |
+| YouTube | `profile/kreativid-avatar.png` | `banners/youtube-banner-2560x1440` | `videos-16x9/00-presentation` + Shorts `facebook/reels/` | (aucune) |
 | Snapchat | `profile/kreativid-avatar.png` | (aucune) | (aucune) | `stories/` |
 
 Les réseaux recadrent la photo de profil en rond : l'avatar est prévu pour ça.
 
-Les bannières laissent libre la zone où chaque réseau pose la photo de profil : en bas à gauche sur X et LinkedIn. Le contenu de la bannière Facebook reste au centre pour survivre au recadrage sur mobile.
+**Les vidéos animées** existent en deux formats, avec les mêmes textes et le même minutage :
+
+- `facebook/reels/` : vertical 9:16, pour les Reels Facebook et Instagram, les Shorts YouTube, TikTok et Snapchat Spotlight ;
+- `videos-16x9/` : horizontal 16:9, pour X, YouTube et LinkedIn. `00-presentation` réunit les quatre vidéos en une seule de 61 secondes, pour YouTube.
+
+Les bannières laissent libre la zone où chaque réseau pose la photo de profil : en bas à gauche sur X et LinkedIn. Le contenu de la bannière Facebook reste au centre pour survivre au recadrage sur mobile. Sur la bannière YouTube, le texte et le badge restent dans la zone centrale que tous les écrans affichent.
 
 ## 3. Bios prêtes à coller
 
@@ -298,8 +304,14 @@ Le haut et le bas des stories restent vides : c'est là que les applis affichent
 - 4 images au maximum par post. Publie donc le carrousel en fil de deux posts :
   - post 1 : diapositives 1 à 4 ;
   - post 2 : diapositives 5 à 7.
-- X peut recadrer une image 4:5 dans le fil ; elle s'affiche en entier quand on clique dessus.
+- Sur ordinateur, X montre les images 4:5 avec des marges sur les côtés. Les vidéos de `videos-16x9/` s'affichent en entier partout.
 - Renseigne le site web (kreativid.com) dans le profil.
+- Phase 1, sans demander à personne de suivre le compte : calendrier sur deux semaines et posts prêts à coller, comptés pour tenir en 280 caractères, dans `x/README.md`.
+
+**YouTube**
+- Bannière `banners/youtube-banner-2560x1440`, photo de profil, description et liens de la chaîne.
+- Une vidéo de présentation de 61 secondes en 16:9, avec chapitres, puis les quatre vidéos verticales en Shorts.
+- Phase 1, sans demander à personne de s'abonner : réglages de la chaîne, calendrier, titres et descriptions dans `youtube/README.md`.
 
 **Snapchat**
 - Crée le compte avec l'identifiant choisi, puis active un profil public dans les réglages.
@@ -323,6 +335,8 @@ Le haut et le bas des stories restent vides : c'est là que les applis affichent
 **Instagram**
 - Passe en compte professionnel (Entreprise) pour avoir les boutons de contact et les statistiques.
 - Gère Instagram et Facebook ensemble depuis Meta Business Suite.
+- Les Reels sont les vidéos de `facebook/reels/`. Une légende Instagram accepte au plus 5 hashtags, et un lien écrit dans une légende n'y est pas cliquable : on renvoie au lien de la bio.
+- Phase 1, sans demander à personne de suivre le compte : calendrier sur deux semaines et légendes adaptées dans `instagram/README.md`.
 
 ## 8. Sécurité des comptes
 
@@ -342,6 +356,36 @@ Envoie-moi les liens des profils. Je les ajouterai :
 - dans les données structurées du site (Google relie ainsi les comptes à kreativid.com) ;
 - dans les réponses de l'assistant du site.
 
+## 10. Textes alternatifs
+
+Instagram, X, Facebook et LinkedIn permettent d'ajouter à chaque image une description lue par les lecteurs d'écran. Colle celle du visuel publié.
+
+| Visuel | Texte alternatif (FR) |
+|---|---|
+| `01-manifesto` | KreativID. Pas de copier-coller. Du caractère codé. Applications mobiles, SaaS, identités de marque, tableaux de bord et films IA. Le badge KID. sur un carré vert citron. |
+| `02-carousel-1-cover` | Cinq disciplines. Un regard commun. 01 Applications mobiles, 02 SaaS & produits web, 03 Marque & identité visuelle, 04 Signal, data & analyse, 05 Off Script, marketing digital & films IA. |
+| `02-carousel-2-mobile` | 01, Applications mobiles. Le mobile, plus humain. Des expériences mobiles qui rendent les choses complexes simples. |
+| `02-carousel-3-saas` | 02, SaaS & produits web. Grande vision. SaaS malin. Des plateformes flexibles et des interfaces claires. |
+| `02-carousel-4-brand` | 03, Marque & identité visuelle. Une marque 100 % vous. Un univers visuel qui donne à votre entreprise une voix. |
+| `02-carousel-5-data` | 04, Signal, data & analyse. Vos données prennent la parole. Des données propres et des tableaux de bord clairs. |
+| `02-carousel-6-film` | 05, Off Script, marketing digital & films IA. Hors script. À l’écran. Vidéos et films réalisés avec l’IA. |
+| `02-carousel-7-contact` | Votre prochain grand projet commence par un bonjour. Écrivez-nous sur WhatsApp au +44 7378 785551, ou réservez un appel découverte sur kreativid.com. |
+| `03-offers` | Commencez petit. Grandissez avec intention. Cinq offres de départ, de 150 000 à 375 000 XOF, avec leur délai estimé. |
+| `04-process` | Pas de boîte noire. Juste une bonne collaboration. Quatre étapes : trouver l’étincelle, le rendre concret, bien le construire, le faire avancer. |
+
+| Visuel | Alt text (EN) |
+|---|---|
+| `01-manifesto` | KreativID. Not off the shelf. Off the script. Mobile apps, SaaS, brand identities, data dashboards and AI-made films. The KID. badge on a lime square. |
+| `02-carousel-1-cover` | Five disciplines. One point of view. 01 Mobile applications, 02 SaaS & web products, 03 Brand & visual identity, 04 Signal, data & analytics, 05 Off Script, digital marketing & AI film. |
+| `02-carousel-2-mobile` | 01, Mobile applications. Mobile, made human. Mobile experiences that make complex things feel simple. |
+| `02-carousel-3-saas` | 02, SaaS & web products. Big vision. Smart SaaS. Flexible platforms and clear interfaces. |
+| `02-carousel-4-brand` | 03, Brand & visual identity. A brand that’s all you. A visual world that gives your business a voice. |
+| `02-carousel-5-data` | 04, Signal, data & analytics. Your data, finally talking. Clean data and clear dashboards. |
+| `02-carousel-6-film` | 05, Off Script, digital marketing & AI film. Off script. On screen. AI-made videos and films. |
+| `02-carousel-7-contact` | Your next big thing starts with hello. Message us on WhatsApp at +44 7378 785551, or book a discovery call at kreativid.com. |
+| `03-offers` | Start smaller. Grow with intention. Five starting offers, from 150,000 to 375,000 XOF, with their estimated timeline. |
+| `04-process` | No black box. Just good collaboration. Four steps: find the spark, make it tangible, build it right, keep it moving. |
+
 ## Refaire ou modifier les visuels
 
 Les visuels sont générés à partir des textes du site. Pour en changer un, modifie le texte dans `../source/social-kit.cjs`, puis lance :
@@ -351,4 +395,6 @@ node social-kit.cjs <dossier-polices> <dossier-brand> <dossier-sortie>
 powershell -File render-social.ps1 -OutDir <dossier-sortie>
 ```
 
-Le dossier des polices doit contenir Space Grotesk (Medium, Bold) et Manrope (Regular, SemiBold, Bold), gratuites sur Google Fonts. Le rendu utilise Microsoft Edge.
+Le dossier des polices doit contenir Space Grotesk (Medium, Bold) et Manrope (Regular, SemiBold, Bold), gratuites sur Google Fonts : celles de `../charte-graphique/fonts/` conviennent. Le rendu utilise Microsoft Edge. Ajoute `-ExecutionPolicy Bypass` après `powershell` si Windows refuse de lancer le script. Pour ne refaire qu'un visuel, ajoute `-Only <nom>`, par exemple `-Only youtube`.
+
+Les vidéos se refont avec `facebook-motion.cjs` (verticales) et `landscape-motion.cjs` (16:9), puis `render-motion.cjs` : voir `facebook/README.md` et `x/README.md`.
