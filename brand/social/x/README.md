@@ -1,6 +1,6 @@
 # X · phase 1 : présenter le studio
 
-Compte : à compléter (envoie-moi le lien du profil : je l'ajouterai au site).
+Compte : https://x.com/kreatividentity (@kreatividentity). Lien ajouté au pied de page de kreativid.com.
 
 Comme sur Facebook, pendant cette phase on présente le studio sans rien demander. Aucun post ne dit « suivez-nous », « abonnez-vous », « repostez » ou « partagez ». Les posts renvoient seulement vers kreativid.com.
 
@@ -26,7 +26,7 @@ Les images 4:5 s'affichent en entier dans le fil sur téléphone. Sur ordinateur
 
 ## J0 : préparer le profil
 
-- Nom : KreativID. Identifiant : `@kreativid`, ou la variante choisie (voir `../README.md`, section 1).
+- Nom : KreativID. Identifiant : `@kreatividentity` (compte ouvert : https://x.com/kreatividentity).
 - Photo de profil et bannière.
 - Bio : celle du kit (`../README.md`, section 3, « X »).
 - Site web : kreativid.com. Localisation : ta ville, si tu veux toucher un public local.

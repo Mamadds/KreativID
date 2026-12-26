@@ -8,9 +8,11 @@
  * with no canonical URL and nothing for social platforms to show.
  *
  * X falls back to the `og:` tags, so the `twitter:` ones repeat them only
- * because SEO audits score the card tags on their own.
+ * because SEO audits score the card tags on their own. `twitter:site` is the
+ * exception: it names the studio's X account, which `og:` tags cannot.
  */
 import type { MetaDescriptor } from 'react-router';
+import { X_HANDLE } from '@/lib/social';
 
 export type SeoArgs = {
 	location: { pathname: string };
@@ -60,6 +62,7 @@ export function seo({ location }: SeoArgs, input: SeoInput): MetaDescriptor[] {
 		{ property: 'og:description', content: input.description },
 		{ property: 'og:type', content: input.type ?? 'website' },
 		{ name: 'twitter:card', content: imageUrl ? 'summary_large_image' : 'summary' },
+		{ name: 'twitter:site', content: X_HANDLE },
 		{ name: 'twitter:title', content: input.title },
 		{ name: 'twitter:description', content: input.description },
 	];

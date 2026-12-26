@@ -1,6 +1,6 @@
 # Instagram · phase 1 : présenter le studio
 
-Compte : à compléter (envoie-moi le lien du profil : je l'ajouterai au site).
+Compte : https://www.instagram.com/kreatividentity/ (@kreatividentity). Lien ajouté au pied de page de kreativid.com.
 
 Comme sur Facebook, pendant cette phase on présente le studio sans rien demander. Aucune publication ne dit « abonnez-vous », « suivez-nous », « partagez » ou « identifie un ami ». Les légendes renvoient seulement vers kreativid.com, par le lien de la bio.
 
@@ -29,7 +29,7 @@ Sur la grille du profil, Instagram montre chaque publication recadrée au format
 - Liens : kreativid.com en premier. Tu peux ajouter le lien WhatsApp (https://wa.me/447378785551).
 - Options de contact : l'e-mail contact@kreativid.com, et WhatsApp si ton numéro WhatsApp Business est relié au compte.
 - Relie le compte à la Page Facebook dans l'Espace Comptes. Tu pourras alors programmer les deux depuis Meta Business Suite.
-- Identifiant : `@kreativid`, ou la variante choisie (voir `../README.md`, section 1).
+- Identifiant : `@kreatividentity` (compte ouvert : https://www.instagram.com/kreatividentity/).
 - Double authentification, avec une appli d'authentification.
 - Ne rien publier encore.
 

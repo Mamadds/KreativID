@@ -4,13 +4,16 @@ Tout ce qu'il faut pour ouvrir et lancer les comptes Instagram, Facebook, YouTub
 
 Chaque visuel existe en français (`-fr`) et en anglais (`-en`). Mon conseil : publie en français par défaut, puisque tes offres sont en francs CFA. Garde les versions anglaises pour LinkedIn ou X si tu vises aussi des clients anglophones.
 
-Les visuels reprennent uniquement ce qui figure sur kreativid.com : pas de faux clients, pas de chiffres inventés. Aucun identifiant (@…) n'est écrit dessus : ils restent valables même si @kreativid est déjà pris quelque part.
+Les visuels reprennent uniquement ce qui figure sur kreativid.com : pas de faux clients, pas de chiffres inventés. Aucun identifiant (@…) n'est écrit dessus : ils restent valables quel que soit l'identifiant de chaque réseau.
 
 ## 1. Le nom et l'identifiant
 
 - **Nom affiché partout :** KreativID
-- **Identifiant :** `@kreativid`, le même sur tous les réseaux si possible.
-- **Si `@kreativid` est déjà pris :** `@kreatividstudio`, sinon `@hellokreativid`. Les deux sont valables partout, y compris sur X et Snapchat, limités à 15 caractères.
+- **Identifiant :** `@kreatividentity` (Kreative Identity), déjà pris sur X et Instagram. Garde le même sur les réseaux suivants (YouTube, TikTok, Snapchat, LinkedIn) : avec 15 caractères, il respecte la limite de X et de Snapchat.
+- **Comptes ouverts :**
+  - Facebook : https://www.facebook.com/profile.php?id=61598255994180
+  - Instagram : https://www.instagram.com/kreatividentity/
+  - X : https://x.com/kreatividentity
 - **Lien du profil :** https://kreativid.com
 - **Adresse des comptes :** contact@kreativid.com, pas une adresse personnelle.
 

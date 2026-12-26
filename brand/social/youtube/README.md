@@ -27,7 +27,7 @@ Toutes les vidéos sont muettes. Ajoute une musique de la bibliothèque audio de
 
 Dans YouTube Studio, menu Personnalisation :
 
-- Nom : KreativID. Identifiant : `@kreativid`, ou la variante choisie (voir `../README.md`, section 1).
+- Nom : KreativID. Identifiant : `@kreatividentity`, le même que sur X et Instagram.
 - Photo de profil et bannière.
 - Description : celle ci-dessous. Ajoute la version anglaise comme traduction (« Ajouter une langue »).
 - Liens : kreativid.com en premier, puis WhatsApp (https://wa.me/447378785551) et les autres réseaux.
