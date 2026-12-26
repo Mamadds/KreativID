@@ -53,14 +53,14 @@ function wordmark(colKreativ, colID) {
   return { vb, body };
 }
 
-// ---------- "KID" monogram (Kreative IDentity): K in ink, ID in blue, plus the blue arrow.
+// ---------- "KID." monogram (Kreative IDentity): K in ink, ID and the full stop in blue, as in "KreativID."
 // Sizes are in em of the monogram's font size.
 function monogram(x0, baseline, size, opts = {}) {
   const font = opts.bold ? Bold : Medium;
   const { items, endX } = layout(font, 'KID', size, (opts.tracking ?? -0.03) * size, x0, baseline);
   const ink = { d: items[0].path.toPathData(2), box: items[0].bbox };
   const blue = [{ d: pathD(items.slice(1)), box: union(items.slice(1).map((i) => i.bbox)) }];
-  if (opts.arrow !== false) {
+  if (opts.arrow === true) {
     const aSize = (opts.arrowSize ?? 0.5) * size;
     const a = layout(Bold, '\u2197', aSize, 0, 0, 0).items[0];
     const dBox = items[2].bbox;
@@ -70,7 +70,15 @@ function monogram(x0, baseline, size, opts = {}) {
     const ap = layout(Bold, '\u2197', aSize, 0, dx, dy).items[0];
     blue.push({ d: ap.path.toPathData(2), box: ap.bbox });
   }
-  return { ink: ink.d, blue: blue.map((p) => p.d).join(''), box: union([ink.box, ...blue.map((p) => p.box)]) };
+  let dot = null;
+  if (opts.dot !== false) {
+    // round full stop on the baseline, like the wordmark's dot (scaled for the Medium weight)
+    const dd = (opts.dotSize ?? 0.17) * size;
+    const cx = endX + (opts.dotGap ?? 0.07) * size + dd / 2;
+    dot = { cx, cy: baseline - dd / 2, r: dd / 2 };
+    blue.push({ d: '', box: { x1: cx - dd / 2, y1: baseline - dd, x2: cx + dd / 2, y2: baseline } });
+  }
+  return { ink: ink.d, blue: blue.map((p) => p.d).join(''), dot, box: union([ink.box, ...blue.map((p) => p.box)]) };
 }
 // Fit the monogram inside maxW x maxH and centre it on (cx, cy) by its visual bounding box.
 function fittedMonogram(cx, cy, maxW, maxH, opts = {}) {
@@ -81,7 +89,7 @@ function fittedMonogram(cx, cy, maxW, maxH, opts = {}) {
   const w = m0.box.x2 - m0.box.x1, h = m0.box.y2 - m0.box.y1;
   return monogram(cx - w / 2 - m0.box.x1 + (opts.nudgeX ?? 0), cy - h / 2 - m0.box.y1 + (opts.nudgeY ?? 0), size, opts);
 }
-const monoPaths = (m, inkCol = C.ink, blueCol = C.blue) => `<path fill="${inkCol}" d="${m.ink}"/><path fill="${blueCol}" d="${m.blue}"/>`;
+const monoPaths = (m, inkCol = C.ink, blueCol = C.blue) => `<path fill="${inkCol}" d="${m.ink}"/><path fill="${blueCol}" d="${m.blue}"/>` + (m.dot ? `<circle fill="${blueCol}" cx="${r(m.dot.cx)}" cy="${r(m.dot.cy)}" r="${r(m.dot.r)}"/>` : '');
 
 const out = {};
 // Wordmarks
@@ -96,9 +104,9 @@ for (const [name, a, b, t] of wm) { const w = wordmark(a, b); out[name] = svg(w.
 // Badge (as on the site, unrotated): 133 box, radii 12/12/45/12, lime fill, blue hairline border
 {
   const S = 133, bw = 1.25, pad = 2;
-  const m = fittedMonogram(S / 2, S / 2, 96, 60, { nudgeX: -1 });
+  const m = fittedMonogram(S / 2, S / 2, 98, 62, { nudgeX: -1 });
   const body = `<path fill="${C.lime}" stroke="${C.blue}" stroke-width="${bw}" d="${rrect(0, 0, S, S, [12, 12, 45, 12])}"/>${monoPaths(m)}`;
-  out['kreativid-badge.svg'] = svg([-pad, -pad, S + 2 * pad, S + 2 * pad], body, 'KreativID KID');
+  out['kreativid-badge.svg'] = svg([-pad, -pad, S + 2 * pad, S + 2 * pad], body, 'KreativID KID.');
 }
 // Square avatar / app icon: full-bleed lime square, monogram centred and kept inside the circle crop
 {
@@ -106,10 +114,10 @@ for (const [name, a, b, t] of wm) { const w = wordmark(a, b); out[name] = svg(w.
   const m = fittedMonogram(S / 2, S / 2, 660, 400, {});
   out['kreativid-avatar.svg'] = svg([0, 0, S, S], `<rect width="${S}" height="${S}" fill="${C.lime}"/>${monoPaths(m)}`, 'KreativID');
 }
-// Favicon: 32 grid, lime rounded square, bold "KID" without arrow for legibility at 16-48 px
+// Favicon: 32 grid, lime rounded square, bold "KID" without the full stop for legibility at 16-48 px
 {
   const S = 32;
-  const m = fittedMonogram(S / 2, S / 2, 28.5, 22, { bold: true, arrow: false, tracking: 0.01 });
+  const m = fittedMonogram(S / 2, S / 2, 28.5, 22, { bold: true, dot: false, tracking: 0.01 });
   out['favicon.svg'] = svg([0, 0, S, S], `<path fill="${C.lime}" d="${rrect(0, 0, S, S, [4, 4, 11, 4])}"/>${monoPaths(m)}`, 'KreativID');
 }
 for (const [name, content] of Object.entries(out)) fs.writeFileSync(path.join(outDir, name), content);

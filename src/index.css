@@ -91,9 +91,9 @@
 .hero h1 { font-size: clamp(49px, 7.1vw, 108px); line-height: 1.04; flex: 1; }
 .hero h1>span:not(.period) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .13em; }
 .orbit-mark { flex-shrink: 0; margin: 0 0 20px; border-radius: 12px 12px 45px 12px; border-color: var(--blue); background: var(--lime); transform: rotate(7deg); }
-.orbit-mark>b { font-family: var(--display); font-size: 50px; letter-spacing: -.03em; font-weight: 500; color: var(--blue); line-height: 1; white-space: nowrap; margin-left: -4px; }
+.orbit-mark>b { font-family: var(--display); font-size: 56px; letter-spacing: -.03em; font-weight: 500; color: var(--blue); line-height: 1; white-space: nowrap; margin-left: -4px; }
 .orbit-mark>b>i { font-style: normal; color: var(--ink); }
-.orbit-mark>b>span { display: inline-block; font-size: .5em; font-weight: 700; vertical-align: top; letter-spacing: 0; padding-top: .04em; margin-left: .1em; }
+.orbit-mark>b>span { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--blue); margin-left: .07em; }
 .orbit-mark>span { bottom: -25px; white-space: nowrap; }
 .signature-strip { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 35px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .signature-strip>a { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 10px; letter-spacing: .7px; min-height: 25px; }
@@ -103,12 +103,13 @@
 .hero-bottom>p { max-width: 470px; flex: 1; }
 .hero-bottom>.button { flex-shrink: 0; }
 .hero-playground { border-radius: 3px 3px 65px 3px; background-color: #eeefea; background-image: linear-gradient(#d9ddd166 1px, transparent 1px), linear-gradient(90deg, #d9ddd166 1px, transparent 1px); background-size: 36px 36px; }
-.studio-symbol { font-size: 0; width: 120px; height: 120px; position: relative; border-left: 2px solid var(--blue); border-top: 2px solid var(--blue); }
-.studio-symbol::after { content: 'iD'; display: block; font: 500 96px/1 var(--display); letter-spacing: -10px; padding-left: 12px; color: var(--blue); }
+.studio-symbol { width: fit-content; min-width: 120px; height: 120px; position: relative; border-left: 2px solid var(--blue); border-top: 2px solid var(--blue); font: 500 84px/1 var(--display); letter-spacing: -.03em; padding: 4px 6px 0 12px; color: var(--blue); white-space: nowrap; }
+.studio-symbol>i { font-style: normal; color: var(--ink); }
+.studio-symbol>b { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--blue); margin-left: .07em; }
 .studio-aside>span { max-width: 190px; }
 .contact-section { border-radius: 3px 65px 3px 3px; }
-@media(max-width:1050px) { .orbit-mark>b { font-size: 37px; margin-left: -3px; }.hero h1 { font-size: 7.1vw; }.hero-bottom { flex-wrap: wrap; }.hero-bottom>p { min-width: 45%; }.hero-bottom>.explore-link { display: none; }.signature-strip { gap: 4px 20px; }.signature-strip>a { font-size: 9px; } }
-@media(max-width:760px) { .hero-headline { padding-top: 32px; padding-right: 0; }.hero h1 { font-size: clamp(30px, 7.6vw, 57px); line-height: 1.14; }.orbit-mark { display: none; }.signature-strip { gap: 0; margin-top: 25px; flex-wrap: wrap; padding: 5px 0; }.signature-strip>a { font-size: 8px; min-height: 44px; margin-right: 18px; gap: 7px; }.hero-bottom>p { flex-basis: 100%; max-width: 470px; }.hero-playground { border-bottom-right-radius: 45px; }.studio-symbol { width: 48px; height: 68px; }.studio-symbol::after { font-size: 48px; letter-spacing: -5px; padding-left: 3px; padding-top: 8px; }.contact-section { border-top-right-radius: 40px; } }
+@media(max-width:1050px) { .orbit-mark>b { font-size: 41px; margin-left: -3px; }.hero h1 { font-size: 7.1vw; }.hero-bottom { flex-wrap: wrap; }.hero-bottom>p { min-width: 45%; }.hero-bottom>.explore-link { display: none; }.signature-strip { gap: 4px 20px; }.signature-strip>a { font-size: 9px; } }
+@media(max-width:760px) { .hero-headline { padding-top: 32px; padding-right: 0; }.hero h1 { font-size: clamp(30px, 7.6vw, 57px); line-height: 1.14; }.orbit-mark { display: none; }.signature-strip { gap: 0; margin-top: 25px; flex-wrap: wrap; padding: 5px 0; }.signature-strip>a { font-size: 8px; min-height: 44px; margin-right: 18px; gap: 7px; }.hero-bottom>p { flex-basis: 100%; max-width: 470px; }.hero-playground { border-bottom-right-radius: 45px; }.studio-symbol { min-width: 48px; height: 68px; font-size: 28px; padding: 8px 2px 0 3px; }.contact-section { border-top-right-radius: 40px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }
 
 /* Floating WhatsApp chat link, bottom-left (the ElevenLabs assistant sits bottom-right). */
