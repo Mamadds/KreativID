@@ -16,6 +16,8 @@ Les fichiers officiels du logo. Les lettres sont vectorisées : les SVG s'affich
 
 Les PNG font 2400 px de large (logos) ou 1024 px (badge, avatar), avec fond transparent sauf l'avatar.
 
+Le kit réseaux sociaux (bannières, publications, stories, bios et calendrier de lancement) est dans [`social/`](social/README.md).
+
 ## Couleurs
 
 | Nom | Code |
