@@ -4,7 +4,7 @@ import { useI18n } from '@/lib/i18n';
 
 const copy = {
   en: {
-    label: 'A CLEAR STARTING POINT', title: 'Start smaller. Grow with intention.', intro: 'Focused entry-level offers, designed with local budgets in mind.', currency: 'Display currency', from: 'Estimated from', timeline: 'Estimated timeline', cta: 'Book a discovery call',
+    label: 'A CLEAR STARTING POINT', title: 'Start smaller. Grow with intention.', intro: 'Focused entry-level offers, designed with local budgets in mind.', currency: 'Display currency', from: 'Estimated from', timeline: 'Estimated timeline:', cta: 'Book a discovery call',
     estimate: 'Starting estimates, not binding quotes. Final scope, timing, price and applicable taxes are confirmed after discovery. Larger applications, full identities and launch programmes are available by custom quote.',
     payments: 'For larger projects, we can agree milestone payments: for example 30% to start, 40% after design approval and 30% on delivery. The schedule is tailored and confirmed in your quote. No payment is taken here.',
     rates: 'Indicative conversions, not live rates: €1 = 655.957 XOF (fixed parity); $1 ≈ 613 XOF (rounded reference, 25 December 2026). Values are rounded for display; final quotes can be tailored to your budget and agreed currency.', sources: 'Rate references:', euro: 'EUR / XOF parity', dollar: 'USD / XOF reference',
@@ -17,7 +17,7 @@ const copy = {
     ],
   },
   fr: {
-    label: 'UN POINT DE DÉPART CLAIR', title: 'Commencez petit. Grandissez avec intention.', intro: 'Des offres de départ ciblées, pensées pour les budgets locaux.', currency: 'Devise d’affichage', from: 'Estimation à partir de', timeline: 'Délai estimé', cta: 'Réserver un appel découverte',
+    label: 'UN POINT DE DÉPART CLAIR', title: 'Commencez petit. Grandissez avec intention.', intro: 'Des offres de départ ciblées, pensées pour les budgets locaux.', currency: 'Devise d’affichage', from: 'Estimation à partir de', timeline: 'Délai estimé\u00a0:', cta: 'Réserver un appel découverte',
     estimate: 'Estimations de départ, et non devis fermes. Le périmètre, les délais, le prix et les taxes applicables sont confirmés après un premier échange. Applications plus complètes, identités approfondies et programmes de lancement sur devis personnalisé.',
     payments: 'Pour les projets plus importants, un paiement par étapes peut être convenu : par exemple 30 % au démarrage, 40 % après validation du design et 30 % à la livraison. L’échéancier est adapté et confirmé dans votre devis. Aucun paiement n’est demandé ici.',
     rates: 'Conversions indicatives, non actualisées en direct : 1 € = 655,957 XOF (parité fixe) ; 1 $ ≈ 613 XOF (référence arrondie du 25 décembre 2026). Les montants affichés sont arrondis ; le devis final peut être adapté à votre budget et à la devise convenue.', sources: 'Références des taux :', euro: 'Parité EUR / XOF', dollar: 'Référence USD / XOF',
@@ -46,7 +46,7 @@ export function Packages({ onStart }: { onStart: () => void }) {
     <div className="package-list">{t.items.map((item, index) => <article className="package-offer" key={item.name}>
       <div className="package-intro"><span className="mini-label">0{index + 1}{item.module ? <> · {item.module}</> : null}</span><h3>{item.name}</h3><p>{item.tagline}</p></div>
       <ul>{item.deliverables.map(deliverable => <li key={deliverable}>{deliverable}</li>)}</ul>
-      <div className="package-price"><span>{t.from}</span><strong aria-live="polite" style={{ fontSize: 30 }}>{price(item.amount)}</strong><p>{t.timeline}: {item.time}</p><button className="button button-blue" onClick={onStart}>{t.cta}<ArrowUpRight size={18} /></button></div>
+      <div className="package-price"><span>{t.from}</span><strong aria-live="polite" style={{ fontSize: 30 }}>{price(item.amount)}</strong><p>{t.timeline} {item.time}</p><button className="button button-blue" onClick={onStart}>{t.cta}<ArrowUpRight size={18} /></button></div>
       <p className="package-detail">{item.detail}</p>
     </article>)}</div>
     <p className="package-estimate">{t.estimate}</p><p className="package-estimate">{t.payments}</p><p className="package-estimate">{t.rates}</p>
