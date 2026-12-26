@@ -108,8 +108,8 @@ Cinq disciplines, un regard commun :
 01 Applications mobiles
 02 SaaS & produits web
 03 Marque & identité visuelle
-04 Signal : data & analyse
-05 Off Script : marketing digital & films IA
+04 Signal · data & analyse
+05 Off Script · marketing digital & films IA
 
 Des offres de départ pensées pour les budgets locaux, à partir de 150 000 XOF. Le périmètre, le délai et le prix sont confirmés après un appel découverte.
 
@@ -123,8 +123,8 @@ Five disciplines, one point of view:
 01 Mobile applications
 02 SaaS & web products
 03 Brand & visual identity
-04 Signal: data & analytics
-05 Off Script: digital marketing & AI film
+04 Signal · data & analytics
+05 Off Script · digital marketing & AI film
 
 Focused entry-level offers designed with local budgets in mind, from 150,000 XOF. Scope, timing and price are confirmed after a discovery call.
 
@@ -174,8 +174,8 @@ Cinq disciplines. Un regard commun. Glissez →
 01 Applications mobiles : le mobile, plus humain.
 02 SaaS & produits web : grande vision, SaaS malin.
 03 Marque & identité visuelle : une marque 100 % vous.
-04 Signal : vos données prennent la parole.
-05 Off Script : marketing digital & films IA. Hors script, à l'écran.
+04 Signal · data & analyse : vos données prennent la parole. Par exemple : les produits qui se vendent le mieux, les heures d'affluence d'un restaurant, les publications qui vous amènent vraiment des clients.
+05 Off Script · marketing digital & films IA : hors script, à l'écran.
 
 Laquelle vous parle le plus ? Dites-le-nous en commentaire.
 
@@ -188,8 +188,8 @@ Five disciplines. One point of view. Swipe →
 01 Mobile applications: mobile, made human.
 02 SaaS & web products: big vision, smart SaaS.
 03 Brand & visual identity: a brand that's all you.
-04 Signal: your data, finally talking.
-05 Off Script: digital marketing & AI film. Off script, on screen.
+04 Signal · data & analytics: your data, finally talking. For example: which products sell best, a restaurant's busy hours, the posts that actually bring in customers.
+05 Off Script · digital marketing & AI film: off script, on screen.
 
 Which one speaks to you? Tell us in the comments.
 
@@ -204,8 +204,8 @@ Commencez petit. Grandissez avec intention.
 Des offres de départ ciblées, pensées pour les budgets locaux :
 • Les essentiels de votre identité : dès 150 000 XOF
 • Prototype SaaS mobile essentiel : dès 250 000 XOF
-• Signal, la data sur mesure : dès 300 000 XOF
-• Off Script, marketing & films IA sur mesure : dès 300 000 XOF (hors budgets publicitaires versés aux plateformes)
+• Signal · ce que vos chiffres veulent dire (data sur mesure) : dès 300 000 XOF
+• Off Script · marketing & films IA sur mesure : dès 300 000 XOF (hors budgets publicitaires versés aux plateformes)
 • Pack de lancement essentiel : dès 375 000 XOF
 
 Ce sont des estimations de départ, et non des devis fermes : le périmètre, le délai et le prix sont confirmés après un appel découverte. Pour les projets plus importants, un paiement par étapes peut être convenu.
@@ -221,8 +221,8 @@ Start smaller. Grow with intention.
 Focused entry-level offers, designed with local budgets in mind:
 • Brand identity essentials: from 150,000 XOF
 • Mobile SaaS starter prototype: from 250,000 XOF
-• Signal, data made to measure: from 300,000 XOF
-• Off Script, marketing & AI film made to measure: from 300,000 XOF (advertising budgets paid to platforms not included)
+• Signal · what your numbers are telling you (data, made to measure): from 300,000 XOF
+• Off Script · marketing & AI film, made to measure: from 300,000 XOF (advertising budgets paid to platforms not included)
 • Combined launch starter: from 375,000 XOF
 
 These are starting estimates, not binding quotes: scope, timing and price are confirmed after a discovery call. For larger projects, milestone payments can be agreed.

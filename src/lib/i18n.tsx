@@ -105,6 +105,14 @@ const en = {
 				category: 'SIGNAL · DATA & ANALYTICS',
 				description:
 					'Your numbers already know a lot. We help them speak up: clean data, clear dashboards and insights you can actually act on.',
+				examples: {
+					label: 'For example',
+					items: [
+						'A shop: which products sell best, and when stock runs out.',
+						'A restaurant: the busy hours and the most popular dishes.',
+						'Your social media: the posts that actually bring in customers.',
+					],
+				},
 				tags: ['Dashboards', 'Data analysis', 'Data strategy'],
 				icon: 'data',
 			},
@@ -333,6 +341,14 @@ const fr: Dict = {
 				category: 'SIGNAL · DATA & ANALYSE',
 				description:
 					'Vos chiffres en savent déjà beaucoup. Nous les aidons à parler : des données propres, des tableaux de bord clairs et des analyses qui servent vraiment à décider.',
+				examples: {
+					label: 'Par exemple',
+					items: [
+						'Une boutique : les produits qui se vendent le mieux, et quand le stock s’épuise.',
+						'Un restaurant : les heures d’affluence et les plats les plus demandés.',
+						'Vos réseaux sociaux : les publications qui vous amènent vraiment des clients.',
+					],
+				},
 				tags: ['Tableaux de bord', 'Analyse de données', 'Stratégie data'],
 				icon: 'data',
 			},

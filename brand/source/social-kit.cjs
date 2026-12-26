@@ -73,8 +73,8 @@ const T = {
       { name: 'Prototype SaaS mobile essentiel', price: '250' + NB + '000 XOF', time: '1 à 2 semaines' },
       { name: 'Les essentiels de votre identité', price: '150' + NB + '000 XOF', time: '1 à 2 semaines' },
       { name: 'Pack de lancement essentiel', price: '375' + NB + '000 XOF', time: '2 à 3 semaines' },
-      { name: 'Signal' + NB + ': la data sur mesure', price: '300' + NB + '000 XOF', time: 'selon le besoin' },
-      { name: 'Off Script' + NB + ': marketing & films IA sur' + NB + 'mesure', price: '300' + NB + '000 XOF', time: 'selon le besoin' },
+      { mod: 'SIGNAL', name: 'Ce que vos chiffres veulent dire', price: '300' + NB + '000 XOF', time: 'selon le besoin' },
+      { mod: 'OFF SCRIPT', name: 'Marketing & films IA sur' + NB + 'mesure', price: '300' + NB + '000 XOF', time: 'selon le besoin' },
     ],
     offersNote: 'Estimations de départ, et non devis fermes' + NB + ': le périmètre, le délai et le prix sont confirmés après un appel découverte.',
     processLabel: 'COMMENT ON SE DÉPLOIE',
@@ -123,8 +123,8 @@ const T = {
       { name: 'Mobile SaaS starter prototype', price: '250,000 XOF', time: '1–2 weeks' },
       { name: 'Brand identity essentials', price: '150,000 XOF', time: '1–2 weeks' },
       { name: 'Combined launch starter', price: '375,000 XOF', time: '2–3 weeks' },
-      { name: 'Signal: data, made to measure', price: '300,000 XOF', time: 'depends on your needs' },
-      { name: 'Off Script: marketing & AI film, made' + NB + 'to' + NB + 'measure', price: '300,000 XOF', time: 'depends on your needs' },
+      { mod: 'SIGNAL', name: 'What your numbers are telling you', price: '300,000 XOF', time: 'depends on your needs' },
+      { mod: 'OFF SCRIPT', name: 'Marketing & AI film, made' + NB + 'to' + NB + 'measure', price: '300,000 XOF', time: 'depends on your needs' },
     ],
     offersNote: 'Starting estimates, not binding quotes: scope, timing and price are confirmed after a discovery call.',
     processLabel: 'HOW WE MAKE IT HAPPEN',
@@ -371,6 +371,7 @@ function posts(lang) {
 .row:last-child{border-bottom:1px solid var(--line)}
 .row .n{font-family:SG;font-weight:500;font-size:20px;letter-spacing:1px;color:var(--blue);align-self:start;padding-top:8px}
 .row h3{margin:0;font-family:SG;font-weight:500;font-size:33px;line-height:1.12;letter-spacing:-.035em}
+.row h3 .mod{display:block;font-style:normal;font-family:MR;font-weight:700;font-size:15px;line-height:1;letter-spacing:2.6px;color:var(--blue);margin-bottom:10px}
 .row p{margin:8px 0 0;font-size:20px;color:var(--quiet)}
 .row .pr{text-align:right}
 .row .pr small{display:block;font-size:18px;color:var(--quiet);font-weight:600}
@@ -381,7 +382,7 @@ function posts(lang) {
 <div class="rule toprule"></div>
 <h1 class="h abs hl" data-fit="912">${lines(t.offers)}</h1>
 <p class="intro">${t.offersIntro}</p>
-<div class="rows">${t.items.map((it, i) => `<div class="row"><span class="n">0${i + 1}</span><div><h3>${it.name}</h3><p>${t.timeLabel}${lang === 'fr' ? NB : ''}: ${it.time}</p></div><div class="pr"><small>${t.from}</small><strong>${it.price}</strong></div></div>`).join('')}</div>
+<div class="rows">${t.items.map((it, i) => `<div class="row"><span class="n">0${i + 1}</span><div><h3>${it.mod ? `<em class="mod">${it.mod}</em>` : ''}${it.name}</h3><p>${t.timeLabel}${lang === 'fr' ? NB : ''}: ${it.time}</p></div><div class="pr"><small>${t.from}</small><strong>${it.price}</strong></div></div>`).join('')}</div>
 <p class="note">${t.offersNote}</p>
 <div class="rule footrule"></div>
 <div class="strip foot"><div class="svc">${svcStrip(t)}</div><div class="url">kreativid.com</div></div>`);
@@ -441,7 +442,8 @@ function stories(lang) {
 .toplbl{position:absolute;left:90px;top:356px}
 .hl{left:90px;top:430px;font-size:118px}
 .stack{position:absolute;left:90px;width:840px;top:966px}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid rgba(250,249,245,.28);padding:20px 0}
+.row{display:flex;justify-content:space-between;align-items:last baseline;gap:24px;border-top:1px solid rgba(250,249,245,.28);padding:20px 0}
+.row span .mod{display:block;font-style:normal;font-family:MR;font-weight:700;font-size:17px;line-height:1;letter-spacing:2.6px;color:var(--lime);margin-bottom:8px}
 .row:last-child{border-bottom:1px solid rgba(250,249,245,.28)}
 .row span{font-family:SG;font-weight:500;font-size:29px;letter-spacing:-.02em;line-height:1.15}
 .row strong{font-family:SG;font-weight:700;font-size:30px;color:var(--lime);white-space:nowrap}
@@ -452,7 +454,7 @@ function stories(lang) {
 <div class="top"><img class="wm" src="${wordmark('blue')}" alt=""></div>
 <div class="lbl toplbl"><i></i>${t.offersLabel}</div>
 <h1 class="h abs hl" data-fit="840">${lines(t.offersStory)}</h1>
-<div class="stack"><div class="rows">${t.items.map((it) => `<div class="row"><span>${it.name}</span><strong><small>${t.fromShort}</small>${it.price}</strong></div>`).join('')}</div>
+<div class="stack"><div class="rows">${t.items.map((it) => `<div class="row"><span>${it.mod ? `<em class="mod">${it.mod}</em>` : ''}${it.name}</span><strong><small>${t.fromShort}</small>${it.price}</strong></div>`).join('')}</div>
 <p class="note">${t.offersNote}</p>
 <div class="url">kreativid.com</div></div>`);
 
